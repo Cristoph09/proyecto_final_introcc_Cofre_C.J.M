@@ -1,6 +1,7 @@
 # trazar.py  ---  paso 2: el arbol de busqueda, con la linea del codigo que hizo cada cosa
 # Uso:  python3 semana2/trazar.py MUNDO              generacion 2, nivel 1, todo
 #       python3 semana2/trazar.py MUNDO 1 g1 30      generacion 1, nivel 1, primeros 30 eventos
+#       python3 semana2/trazar.py MUNDO 2 g3         la generacion 3 del equipo, nivel 2
 #
 # Cada fila es un evento de la bitacora. La sangria es la pila: cuantas
 # decisiones hay tomadas. Al final de la fila va la linea del agente que
@@ -17,8 +18,15 @@ from bitacora import Bitacora
 import g1_a_ciegas
 import g2_con_hilo
 agente = {"g1": g1_a_ciegas, "g2": g2_con_hilo}.get(cual)
+if cual == "g3":                                  # la generacion 3 del equipo (desde la semana 3)
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "equipo"))
+    try:
+        agente = __import__("g3_" + nombre)
+    except ModuleNotFoundError:
+        print("No existe equipo/g3_%s.py. Hagan primero el paso 7 de la guia de la semana 2." % nombre)
+        sys.exit(1)
 if agente is None:
-    print("La generacion debe ser g1 o g2.")
+    print("La generacion debe ser g1, g2 o g3.")
     sys.exit(1)
 
 EN_PANTALLA = {"avanzar": "avanza", "rechazar": "tropieza", "deducir": "deduce",

@@ -8,6 +8,7 @@ Un agente que busca, se devuelve y deduce, contado en una película 3D con narra
 2. **`semana1/guias/`**: la guía de la semana 1, una por mundo. Abran la de su mundo.
 3. **`semana2/Guia_Semana2.pdf`**: la guía de la semana 2, la misma para todos los mundos.
    **`semana3/Guia_Semana3.pdf`**: la guía de la semana 3 (las reglas de la generación 3).
+   **`semana4/Guia_Semanas4y5.pdf`**: la guía para hacer en casa (guion, voces, película final, informe) y **`semana4/Instrucciones_Exposicion.pdf`**: cómo es la exposición, 20 minutos por equipo.
 4. **`PRIMEROS_AUXILIOS_GIT.md`**: qué hacer cuando git responde algo rojo. Busquen ahí el mensaje.
 5. **`MANUAL_PILOTO.md`**: cómo se construyó el ejemplo de la cueva, paso a paso.
 
@@ -20,6 +21,7 @@ Un agente que busca, se devuelve y deduce, contado en una película 3D con narra
 - `semana1/`: los programas que usa la guía de la semana 1.
 - `semana2/`: los programas y la guía de la semana 2.
 - `semana3/`: los programas y la guía de la semana 3.
+- `semana4/`: los programas, la guía de las semanas 4 y 5 y las instrucciones de la exposición.
 - `CONTRATO.md`: las funciones que ofrece cada mundo.
 - `equipo/`: no existe en este repositorio. La crea cada equipo en el suyo, y es la única carpeta que el equipo modifica.
 
