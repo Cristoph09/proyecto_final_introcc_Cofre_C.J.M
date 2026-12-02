@@ -7,7 +7,8 @@ Un agente que busca, se devuelve y deduce, contado en una película 3D con narra
 1. **`GUIA_0.md`**: cómo crear el repositorio del equipo en GitHub y conectarlo con este. Se hace una sola vez.
 2. **`semana1/guias/`**: la guía de la semana 1, una por mundo. Abran la de su mundo.
 3. **`semana2/Guia_Semana2.pdf`**: la guía de la semana 2, la misma para todos los mundos.
-4. **`MANUAL_PILOTO.md`**: cómo se construyó el ejemplo de la cueva, paso a paso.
+4. **`PRIMEROS_AUXILIOS_GIT.md`**: qué hacer cuando git responde algo rojo. Busquen ahí el mensaje.
+5. **`MANUAL_PILOTO.md`**: cómo se construyó el ejemplo de la cueva, paso a paso.
 
 ## Qué hay en cada carpeta
 
