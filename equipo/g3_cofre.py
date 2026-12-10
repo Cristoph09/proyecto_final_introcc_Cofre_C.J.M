@@ -18,7 +18,16 @@ def regla_1(mundo, caso, estado, decision):
     return es_puerta and mundo.llaves(caso, estado) == 0
 
 
-REGLAS = [regla_1]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
+def regla_2(mundo, caso, estado, decision):
+    """Regla 2: si al abrir una puerta te quedaran menos llaves en total que puertas por abrir hasta el cofre, entonces esa decisión no lleva a ninguna solución"""
+    if decision == caso["cofre"]:
+        return False
+    despues = mundo.aplicar(caso, estado, decision)
+    llaves_totales = mundo.llaves(caso, despues) + mundo.en_el_piso(caso, despues)
+    return llaves_totales < mundo.faltan(caso, despues)
+
+
+REGLAS = [regla_1, regla_2]          # las reglas que usa el agente; para apagar una, quitenla de esta lista
 
 
 def descartada(mundo, caso, estado, decision):
