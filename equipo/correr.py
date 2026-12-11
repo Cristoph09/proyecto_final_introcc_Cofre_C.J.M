@@ -33,6 +33,7 @@ if orden == "guion":
     sys.exit(0)
 
 if orden == "tabla":
+    sys.stdout.reconfigure(newline="\n")
     print("%-6s %-28s %10s %8s %10s %8s %6s" % ("nivel", "generacion", "soluciones", "pasos", "tropiezos", "deduce", "poda"))
     for nivel in mundo.casos():
         caso = mundo.cargar(nivel)
@@ -58,3 +59,7 @@ animar3d(capitulos, lambda estado: mundo.dibujar(caso, estado), os.path.join(AQU
          titulo=caso["titulo"], max_eventos=1300,
          pregunta="¿En qué orden abre Pixie las puertas, si cada llave sirve una vez?",
          guion=guion.GUION if nivel == guion.NIVEL else None, voces=VOCES)
+
+if nivel == 2 and ambiente == "sala":
+    from pasillos import aplicar_pasillos
+    aplicar_pasillos(os.path.join(AQUI, "cofre_sala_nivel2.html"))

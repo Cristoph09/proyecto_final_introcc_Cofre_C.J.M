@@ -1,52 +1,81 @@
-# Informe del equipo · El cofre
+# El cofre
 
 Juan Camilo Cano y Mariana Giraldo
 
 ## 1. El mundo
 
-La idea es ayudar a Pixie a llegar al cofre. Cualquier llave sirve para cualquier puerta, pero se gasta al abrirla. Entonces sí importa cuál abrimos primero, porque podemos gastar la única llave que tenemos en un cuarto que no nos ayuda.
+La cosa va así. Pixie entra a una casa, recoge las llaves que tiene a la mano y tiene que llegar al cofre. Cualquier llave abre cualquier puerta, pero apenas la usamos se gasta. Entonces toca mirar en qué puerta vale la pena usarla.
 
-El estado guarda cuáles puertas abrimos, en qué orden y si ya recogimos el cofre. Una decisión es lo que hacemos desde ahí. Por ejemplo, en el nivel 1 podemos empezar por C o por D. Si abrimos C, luego A y después B, el cofre queda al alcance. Recogerlo es otra decisión y para eso ya no hace falta una llave.
+El estado es como decir «hasta acá vamos». Guarda las puertas que abrimos, el orden y si ya recogimos el cofre. Una decisión es lo que hacemos ahora. En el nivel 1 arrancamos con dos opciones, C o D. Si vamos por C, luego A y luego B, ya podemos recoger el cofre. Ese último paso cuenta aunque ahí ya no gastemos llave.
 
-## 2. El árbol a mano
+## 2. El arbol a mano
 
-![Primeras ramas del árbol del nivel 1](arbol_nivel1.jpeg)
+![Inicio del arbol del nivel 1](arbol_nivel1.jpeg)
 
-Arriba está el punto de partida. De ahí salen dos ramas porque tenemos dos puertas para elegir. La foto muestra el comienzo del árbol. Para contar lo que pasa más abajo, seguimos la traza completa del nivel 1.
+En la foto dibujamos el arranque. Para ver cómo sigue, miramos la traza del nivel 1. Lo leemos de arriba hacia abajo. Cada equis es una puerta que intentamos abrir cuando ya no quedaban llaves.
 
-Sin contar la raíz, salen **7 nodos aceptados**. Coinciden con los **7 pasos** de la generación 2. También salen **7 intentos rechazados**, que en el dibujo se marcan con una equis. Aunque el cofre se alcanza en cuatro decisiones, el programa da siete pasos porque también explora las otras ramas.
+~~~text
+Inicio
+├─ C
+│  ├─ A
+│  │  ├─ B → recoger el cofre ✓  /  ×
+│  │  └─ D → ×  ×
+│  └─ D    → ×  ×
+└─ D       → ×  ×
+~~~
+
+Sin contar el inicio nos dan 7 nodos donde pudimos avanzar y 7 equis. Eso cuadra con los 7 pasos y los 7 tropiezos de la segunda generación. El cofre sale en cuatro decisiones, pero Pixie sigue probando las otras ramas por si hay otro camino.
 
 ## 3. Las reglas
 
 **Regla 1.** Si no tengo llaves y quiero abrir una puerta, entonces esa decisión no lleva a ninguna solución.
 
-La idea es sencilla. Puede haber una llave justo detrás de la puerta, pero ¿cómo la vamos a recoger si primero tenemos que abrir? Con el cofre es distinto: si ya lo tenemos al lado, lo podemos recoger con cero llaves. Probamos esta regla sola en el nivel 3. Hizo 70 podas y nos ahorró los 70 tropiezos. Los pasos siguieron en 40 porque intentar abrir sin llave ya contaba como tropiezo.
+Digamos que hay una llave al otro lado. Suena bien ir por ella, pero igual toca abrir primero y ¿con qué? Por eso descartamos esa puerta. Si el cofre ya está al alcance, ahí sí lo recogemos con las manos vacías. En el nivel 3 esta regla sola hizo 70 podas y nos quitó los 70 tropiezos. Los pasos quedaron en 40 porque la generación 2 ya se devolvía apenas fallaba el intento.
 
 **Regla 2.** Si al abrir una puerta te quedarían menos llaves en total que puertas por abrir hasta el cofre, entonces esa decisión no lleva a ninguna solución.
 
-Acá nos preguntamos algo más: «Listo, podemos abrir esta puerta, pero ¿con qué abrimos las que siguen?». Por ejemplo, en el nivel 2 podemos gastar la llave en F. Si lo hacemos, nos quedan cero en la mano y tres en el piso. Hasta el cofre faltan por lo menos cuatro puertas. Así recojamos las tres llaves, nos falta una. Por eso descartamos F de una vez. Si la cuenta da justo, sí probamos. En el nivel 3 esta regla sola hizo 9 podas y nos ahorró 33 pasos y 70 tropiezos.
+Esta se entiende mejor con la puerta F del nivel 2. Listo, tenemos con qué abrirla. El problema viene después. Nos quedarían cero llaves en la mano y tres en el piso, y todavía faltan por lo menos cuatro puertas. Así consigamos las tres, nos falta una. Mejor guardamos la llave y probamos por otro lado. Si la cuenta da justo, sí dejamos que Pixie lo intente. En el nivel 3 esta regla sola hizo 9 podas y nos ahorró 33 pasos y 70 tropiezos.
 
 ## 4. La tabla
 
-La 1 es «a ciegas», la 2 es «con hilo» y a la 3 le pusimos «la que cuenta».
+La 1 va a ciegas, la 2 va con hilo y a la 3 le pusimos «la que cuenta».
 
-| Nivel | Generación | Soluciones | Pasos | Tropiezos | Deducciones | Podas |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 1 | 1 | 48 | 14 | 0 | 0 |
-| 1 | 2 | 1 | 7 | 7 | 0 | 0 |
-| 1 | 3 | 1 | 4 | 0 | 0 | 4 |
-| 2 | 1 | 1 | 1723 | 659 | 0 | 0 |
-| 2 | 2 | 1 | 19 | 37 | 0 | 0 |
-| 2 | 3 | 1 | 5 | 0 | 0 | 12 |
-| 3 | 1 | 1 | 4219 | 1591 | 0 | 0 |
-| 3 | 2 | 1 | 40 | 70 | 0 | 0 |
-| 3 | 3 | 1 | 7 | 0 | 0 | 9 |
-| 4 | 1 | 1 | 20370 | 7346 | 0 | 0 |
-| 4 | 2 | 1 | 96 | 224 | 0 | 0 |
-| 4 | 3 | 1 | 7 | 0 | 0 | 16 |
+**Nivel 1**
 
-Las tres encontraron una solución en cada nivel. En el nivel 3 se ve fácil la diferencia: con la 2 dimos 40 pasos y nos tropezamos 70 veces. Con la 3 llegamos a la misma solución en 7 pasos y con cero tropiezos. ¿Cómo alcanzó con 9 podas? Al descartar una puerta también nos ahorramos todos los intentos que venían por ese lado.
+| Generación        | Soluciones |  Pasos | Tropiezos | Deducciones | Podas |
+|:------------------|-----------:|-------:|----------:|------------:|------:|
+| 1 · A ciegas      |          1 |     48 |        14 |           0 |     0 |
+| 2 · Con hilo      |          1 |      7 |         7 |           0 |     0 |
+| 3 · La que cuenta |          1 |      4 |         0 |           0 |     4 |
 
-## 5. Lo que salió mal
+**Nivel 2**
 
-Al principio escribimos en la regla 1 que Pixie no podía abrir puertas sin llaves, pero debajo seguía diciendo **return False**. Ahí estaba el problema: la frase explicaba nuestra idea, pero el programa siempre respondía «deja que lo intente». Por eso en la primera tabla la generación 3 tenía los mismos 70 tropiezos que la 2 en el nivel 3. Cambiamos ese retorno para que comprobara dos cosas: que Pixie quisiera abrir una puerta y que tuviera cero llaves. Al probar la regla sola, vimos que evitaba esos 70 tropiezos y seguía encontrando el cofre.
+| Generación        | Soluciones |  Pasos | Tropiezos | Deducciones | Podas |
+|:------------------|-----------:|-------:|----------:|------------:|------:|
+| 1 · A ciegas      |          1 |   1723 |       659 |           0 |     0 |
+| 2 · Con hilo      |          1 |     19 |        37 |           0 |     0 |
+| 3 · La que cuenta |          1 |      5 |         0 |           0 |    12 |
+
+**Nivel 3**
+
+| Generación        | Soluciones |  Pasos | Tropiezos | Deducciones | Podas |
+|:------------------|-----------:|-------:|----------:|------------:|------:|
+| 1 · A ciegas      |          1 |   4219 |      1591 |           0 |     0 |
+| 2 · Con hilo      |          1 |     40 |        70 |           0 |     0 |
+| 3 · La que cuenta |          1 |      7 |         0 |           0 |     9 |
+
+**Nivel 4**
+
+| Generación        | Soluciones |  Pasos | Tropiezos | Deducciones | Podas |
+|:------------------|-----------:|-------:|----------:|------------:|------:|
+| 1 · A ciegas      |          1 |  20370 |      7346 |           0 |     0 |
+| 2 · Con hilo      |          1 |     96 |       224 |           0 |     0 |
+| 3 · La que cuenta |          1 |      7 |         0 |           0 |    16 |
+
+En los cuatro niveles las tres encontraron una solución. En el nivel 3, con la segunda generación nos fuimos por un montón de puertas y terminamos con 40 pasos y 70 tropiezos. Con la tercera quedaron 7 pasos y cero tropiezos. Con solo 9 podas alcanzó porque, al descartar una puerta, también nos ahorramos todo lo que Pixie iba a intentar por ese lado.
+
+## 5. Lo que salio mal
+
+Al principio pusimos en la regla 1 que Pixie no podía abrir puertas sin llave y pensamos que con eso ya estaba. Corrimos la tabla y otra vez salieron los mismos 70 tropiezos. ¿Entonces qué pasó? La frase estaba escrita arriba, pero abajo habíamos dejado `return False`. O sea, cada vez que el programa preguntaba «¿descarto esta puerta?», la respuesta era «no».
+
+Cambiamos esa línea para que mirara si la decisión era abrir una puerta y si quedaban cero llaves. Probamos esa regla sola y ahí sí vimos el cambio: en el nivel 3 evitó los 70 tropiezos y Pixie igual encontró el cofre.
